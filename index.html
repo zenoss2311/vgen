@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VGEN COMMISSION - Premium Console</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* [DITAMBAHKAN] Loading Overlay Style */
+        #loading-overlay { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 2, 10, 0.98); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; backdrop-filter: blur(5px); transition: opacity 0.5s ease; }
+        .spinner { width: 50px; height: 50px; border: 4px solid #2d184c; border-top: 4px solid #d900ff; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #loading-text { font-family: monospace; font-weight: 700; letter-spacing: 2px; color: #e0d5f0; }
+
+        /* [CSS UTAMA Vgen Commission] */
+        :root {
+            --bg-dark: #0a0512;
+            --panel-bg: #130a22;
+            --panel-border: #2d184c;
+            --text-main: #e0d5f0;
+            --primary-neon: #d900ff;
+            /* ... (semua variabel CSS Anda dari Vgen Commission tetap di sini) */
+        }
+        /* ... (tambahkan seluruh CSS Anda dari Vgen Commission di sini) */
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Segoe UI', sans-serif; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div id="loading-text">INITIALIZING VGEN CORE...</div>
+    </div>
+    <script>
+        // Logika untuk menghilangkan overlay setelah halaman selesai dimuat
+        window.addEventListener('load', function() {
+            const overlay = document.getElementById('loading-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 100);
+        });
+
+        // [MASUKKAN SELURUH JAVASCRIPT ANDA DI SINI]
+    </script>
+</body>
+</html>
+    
+    <style>
+        /* ==========================================================================
+           1. VARIABLES & THEMES
+           ========================================================================= */
+        :root {
+            --bg-dark: #0a0512;
+            --panel-bg: #130a22;
+            --panel-border: #2d184c;
+            --text-main: #e0d5f0;
+            --text-muted: #8c76ac;
+            --primary-neon: #d900ff;
+            --secondary-neon: #8000ff;
+            --accent-purple: #4a157d;
+            --alert-red: #ff0055;
+            --success-green: #00ffaa;
+            --card-gradient: linear-gradient(135deg, #180030 0%, #30005a 100%);
+            --btn-gradient: linear-gradient(90deg, #ff0055, #9900ff);
+            --nav-gradient: linear-gradient(90deg, var(--secondary-neon), var(--primary-neon));
+        }
+
+        .light-theme {
+            --bg-dark: #f4f0fa;
+            --panel-bg: #ffffff;
+            --panel-border: #d2c4e3;
+            --text-main: #2a154c;
+            --text-muted: #6e588a;
+            --primary-neon: #b300d0;
+            --secondary-neon: #6600cc;
+            --accent-purple: #f0e6ff;
+            --card-gradient: linear-gradient(135deg, #f0e6ff 0%, #e1ccff 100%);
+        }
+
+        /* ==========================================================================
+           2. BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: block;
+            padding-bottom: 110px; /* Ruang ekstra di bawah agar konten tidak terhalang navigasi */
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ==========================================================================
+           3. LAYOUT & NAVIGATION (DESKTOP)
+           ========================================================================== */
+        aside {
+            width: 260px;
+            background-color: var(--panel-bg);
+            border-right: 2px solid var(--panel-border);
+            display: flex;
+            flex-direction: column;
+            padding: 25px 20px;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px rgba(217, 0, 255, 0.5);
+            margin-bottom: 35px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-item {
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item:hover, 
+        .nav-item.active {
+            background: var(--nav-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(217, 0, 255, 0.25);
+        }
+
+        /* Titik indikator aktif di bawah ikon menu mobile */
+        .nav-dot {
+            display: none;
+            width: 5px;
+            height: 5px;
+            background-color: #00ffaa;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 6px;
+            box-shadow: 0 0 8px #00ffaa;
+        }
+
+        main {
+            margin-left: 260px;
+            padding: 30px;
+            max-width: 1200px;
+            transition: margin 0.3s ease;
+        }
+
+        .app-view {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .app-view.active-view {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           4. COMPONENTS & PANELS
+           ========================================================================== */
+        .header-panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-neon);
+            background-color: #221133;
+            background-image: url('https://files.catbox.moe/p7l7oy.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(217, 0, 255, 0.4);
+        }
+
+        .user-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .user-meta h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .badge {
+            font-size: 0.62rem;
+            padding: 2.5px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .badge-ceo { background-color: var(--primary-neon); color: white; }
+        .badge-rank { background-color: var(--secondary-neon); color: white; }
+        .badge-dev { background-color: #00aaff; color: white; }
+        .badge-mod { background-color: #ffaa00; color: white; }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon {
+            background: var(--accent-purple);
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-icon:hover {
+            filter: brightness(1.15);
+            border-color: var(--primary-neon);
+        }
+
+        .btn-icon:active {
+            transform: scale(0.9);
+        }
+
+        .btn-icon.active-toggle {
+            background: var(--primary-neon);
+            color: white;
+            box-shadow: 0 0 10px rgba(217, 0, 255, 0.4);
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .banner-card {
+            background-image: url('https://files.catbox.moe/a7m83f.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 30px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 5, 18, 0.2);
+            z-index: 1;
+        }
+
+        .banner-title, .banner-subtitle {
+            position: relative;
+            z-index: 2;
+            display: none;
+        }
+
+        .status-sidebar {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 20px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .status-indicator {
+            border-left: 4px solid var(--alert-red);
+            padding-left: 12px;
+        }
+
+        .status-indicator h3 {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .status-indicator p {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--alert-red);
+            margin-top: 2px;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE FORM ELEMENTS & BUTTON ANIMATIONS
+           ========================================================================== */
+        .tab-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background-color: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--panel-border);
+            color: var(--text-muted);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tab-btn.active {
+            background-color: var(--secondary-neon);
+            color: white;
+            border-color: var(--primary-neon);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-neon);
+        }
+
+        .main-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .main-input:focus {
+            border-color: var(--primary-neon);
+        }
+
+        .group-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .group-chip {
+            padding: 12px 8px;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .group-chip:active {
+            transform: scale(0.93);
+        }
+
+        .group-chip.selected {
+            border-color: var(--primary-neon);
+            background: rgba(217, 0, 255, 0.1);
+            color: white;
+        }
+
+        /* Swipe Button Container */
+        .payload-swipe-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            padding: 8px 0;
+            margin-bottom: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--panel-border) transparent;
+        }
+
+        .payload-swipe-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .payload-swipe-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .payload-swipe-container::-webkit-scrollbar-thumb {
+            background: var(--panel-border);
+            border-radius: 2px;
+        }
+
+        .payload-swipe-track {
+            display: flex;
+            gap: 12px;
+            padding: 4px 0;
+            min-width: min-content;
+        }
+
+        .payload-swipe-btn {
+            flex: 0 0 auto;
+            min-width: 140px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 16px 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payload-swipe-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .payload-swipe-btn:hover {
+            border-color: var(--secondary-neon);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 18px rgba(128, 0, 255, 0.2);
+        }
+
+        .payload-swipe-btn:active {
+            transform: translateY(-3px) scale(0.98);
+        }
+
+        .payload-swipe-btn.active {
+            background: linear-gradient(135deg, rgba(217, 0, 255, 0.15), rgba(128, 0, 255, 0.1));
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 20px rgba(217, 0, 255, 0.3), inset 0 0 10px rgba(217, 0, 255, 0.1);
+        }
+
+        .swipe-btn-icon {
+            font-size: 1.8rem;
+            color: var(--primary-neon);
+            transition: all 0.3s ease;
+        }
+
+        .payload-swipe-btn:hover .swipe-btn-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 8px var(--primary-neon));
+        }
+
+        .swipe-btn-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .swipe-btn-desc {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: -2px;
+        }
+
+        .swipe-btn-severity {
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .swipe-btn-severity.high {
+            background: rgba(255, 0, 85, 0.15);
+            color: var(--alert-red);
+        }
+
+        .swipe-btn-severity.medium {
+            background: rgba(255, 165, 0, 0.15);
+            color: #ffaa00;
+        }
+
+        .swipe-btn-severity.critical {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+        }
+
+        .swipe-btn-severity.low {
+            background: rgba(0, 255, 170, 0.15);
+            color: var(--success-green);
+        }
+
+        /* Swipe Indicator Dots */
+        .swipe-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 0;
+            opacity: 0.5;
+        }
+
+        .swipe-indicator::before {
+            content: '← Swipe to see more →';
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            width: 100%;
+            text-align: center;
+        }
+
+        .router-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1.5fr;
+            gap: 20px;
+        }
+
+        .router-mode {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mode-btn {
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .mode-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mode-btn.active {
+            background: var(--primary-neon);
+            border-color: var(--primary-neon);
+            color: white;
+            box-shadow: 0 4px 10px rgba(217, 0, 255, 0.3);
+        }
+
+        .sender-management {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sender-list {
+            max-height: 120px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        .sender-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .sender-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sender-item-actions i {
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s, transform 0.1s;
+        }
+
+        .sender-item-actions i:active {
+            transform: scale(0.8);
+        }
+
+        .sender-item-actions i:hover {
+            color: var(--primary-neon);
+        }
+
+        .sender-status {
+            font-size: 0.65rem;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active { background: rgba(0, 255, 170, 0.15); color: var(--success-green); }
+        .status-inactive { background: rgba(255, 0, 85, 0.15); color: var(--alert-red); }
+
+        .btn-add {
+            background: var(--secondary-neon);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-add:active {
+            transform: scale(0.93);
+        }
+
+        .btn-add:hover { background: var(--primary-neon); }
+
+        .router-stats {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .opt-box label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .opt-box select, 
+        .opt-box input {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        .slider-container input[type="range"] {
+            flex-grow: 1;
+            accent-color: var(--primary-neon);
+        }
+
+        /* Tombol Utama Kirim Data (INITIALIZE ACTION) */
+        .btn-trigger {
+            width: 100%;
+            padding: 18px;
+            background: var(--btn-gradient);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 0, 85, 0.3);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+        }
+
+        .btn-trigger:hover {
+            box-shadow: 0 6px 25px rgba(217, 0, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        /* Efek membal saat tombol utama diklik */
+        .btn-trigger:active {
+            transform: scale(0.96);
+            filter: brightness(1.2);
+            box-shadow: 0 0 30px rgba(217, 0, 255, 0.6);
+        }
+
+        .btn-trigger:disabled {
+            background: #3c354a !important;
+            color: #726885 !important;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            border-radius: 6px;
+            border: 1px solid var(--panel-border);
+            padding: 2px;
+            margin-top: 15px;
+            display: none;
+        }
+        .progress-bar-fill {
+            height: 8px;
+            width: 0%;
+            background: var(--nav-gradient);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        /* ==========================================================================
+           6. TABLES & DATA SHOWCASE
+           ========================================================================== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--panel-border);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: rgba(0, 0, 0, 0.15);
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .btn-log-action {
+            color: var(--primary-neon);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-log-action:hover {
+            text-decoration: underline;
+        }
+
+        /* Indicator Dot Online */
+        .online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 8px var(--success-green);
+        }
+
+        /* Terminal Log Formatting */
+        #config-terminal div {
+            white-space: normal;
+            word-wrap: break-word;
+            word-break: break-all;
+            overflow-wrap: break-word;
+        }
+
+        /* ==========================================================================
+           7. DIALOG OVERLAY MODAL
+           ========================================================================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 2, 10, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--panel-bg);
+            border: 2px solid var(--primary-neon);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover { color: var(--alert-red); }
+
+        /* ==========================================================================
+           8. RESPONSIVE MODIFICATIONS (BAR NAVIGASI KAPSUL MELAYANG & ANIMASI GAYA HP)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            aside {
+                width: calc(100% - 30px);
+                height: 65px;
+                flex-direction: row;
+                top: auto;
+                bottom: 20px; /* Melayang di area bawah layar */
+                left: 15px;
+                right: 15px;
+                padding: 0 15px;
+                border: 1px solid var(--panel-border);
+                border-radius: 50px; /* Bentuk melengkung kapsul penuh */
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                background-color: rgba(19, 10, 34, 0.85);
+            }
+
+            .brand { display: none; }
+
+            .nav-menu {
+                flex-direction: row;
+                width: 100%;
+                justify-content: space-between;
+                gap: 5px;
+                align-items: center;
+            }
+
+            /* Tombol Menu Navigasi Berbentuk Bulat Sempurna */
+            .nav-item {
+                flex-direction: column;
+                padding: 0;
+                font-size: 0; /* Sembunyikan teks menu */
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+                justify-content: center;
+                align-items: center;
+                background: transparent;
+                box-shadow: none;
+            }
+
+            .nav-item span { display: none; }
+
+            .nav-item i { 
+                font-size: 1.25rem; 
+                color: var(--text-muted);
+                transition: transform 0.2s;
+            }
+
+            /* EFEK GERAKAN: Tombol mengecil saat disentuh/ditekan jari tangan di HP */
+            .nav-item:active {
+                transform: scale(0.84); 
+            }
+
+            /* Gaya Tombol saat Aktif Terpilih */
+            .nav-item.active {
+                background: rgba(0, 255, 170, 0.15); /* Lingkaran background tipis warna hijau pupus */
+                border: 1px solid rgba(0, 255, 170, 0.3);
+                box-shadow: 0 0 15px rgba(0, 255, 170, 0.1);
+            }
+
+            .nav-item.active i {
+                color: #00ffaa; /* Ikon menyala hijau cerah */
+                transform: translateY(-3px);
+            }
+
+            /* Animasi Ikon melompat (bounce) sesaat setelah diklik */
+            .nav-item.active i {
+                animation: iconJumpEffect 0.45s ease;
+            }
+
+            /* Titik Indikator muncul di bawah ikon aktif */
+            .nav-item.active .nav-dot {
+                display: block;
+            }
+
+            /* Efek kilatan cahaya (ripple) halus melingkar di dalam tombol menu */
+            .nav-item::after {
+                content: "";
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+                transform: scale(0);
+                transition: transform 0.4s ease-out;
+                pointer-events: none;
+                opacity: 0;
+            }
+            .nav-item:active::after {
+                transform: scale(2);
+                opacity: 1;
+                transition: 0s;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 15px 15px 110px 15px;
+            }
+
+            .header-panel {
+                padding: 10px 14px;
+                margin-bottom: 20px;
+            }
+            
+            .user-meta h2 {
+                font-size: 0.95rem;
+            }
+            
+            .badge {
+                font-size: 0.6rem;
+                padding: 2px 5px;
+            }
+
+            .btn-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .banner-card {
+                min-height: 140px;
+                padding: 20px;
+            }
+
+            .status-sidebar {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px;
+            }
+
+            .status-sidebar div {
+                margin-top: 0 !important;
+                text-align: right;
+            }
+
+            .group-selector { grid-template-columns: repeat(2, 1fr); }
+            .payload-swipe-btn { min-width: 120px; padding: 12px 10px; font-size: 0.85rem; }
+            .swipe-btn-icon { font-size: 1.5rem; }
+            .router-layout { grid-template-columns: 1fr; gap: 14px; }
+            .router-mode { flex-direction: row; }
+            .mode-btn { flex: 1; padding: 12px; }
+            .advanced-grid { grid-template-columns: 1fr; gap: 14px; }
+            
+            #view-admin table {
+                min-width: 100%;
+            }
+        }
+
+        /* Keyframes untuk efek melompat ikon menu */
+        @keyframes iconJumpEffect {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-7px) scale(1.15); }
+            100% { transform: translateY(-3px) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="brand">HOLLOW EXECUTION</div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="appNavigationRouter('view-dashboard', this)"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span><div class="nav-dot"></div></li>
+            <li class="nav-item" onclick="appNavigationRouter('view-configs', this)"><i class="fa-solid fa-sliders"></i> <span>Configs</span><div class="nav-dot"></div></li>
+            <li class="nav-item" onclick="appNavigationRouter('view-payloads', this)"><i class="fa-solid fa-virus"></i> <span>Payloads</span><div class="nav-dot"></div></li>
+            <li class="nav-item" onclick="appNavigationRouter('view-reporting', this)"><i class="fa-solid fa-chart-line"></i> <span>Reporting</span><div class="nav-dot"></div></li>
+            <li class="nav-item" onclick="appNavigationRouter('view-admin', this)"><i class="fa-solid fa-user-gear"></i> <span>Admin</span><div class="nav-dot"></div></li>
+        </ul>
+    </aside>
+
+    <main>
+        <div class="header-panel">
+            <div class="user-info">
+                <div class="avatar"></div>
+                <div class="user-meta">
+                    <h2>OKTXZZ</h2>
+                    <div class="badge-container">
+                        <span class="badge badge-ceo">CEO MBG</span>
+                        <span class="badge badge-rank">Tangan Kanan</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="audio-toggle" onclick="audioTelemetryEngine()"><i class="fa-solid fa-music"></i></button>
+                <button class="btn-icon" onclick="themeToggleEngine()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="app-view active-view">
+            <div class="hero-section">
+                <div class="banner-card">
+                    <div class="banner-title">HOLLOW EXECUTION</div>
+                    <div class="banner-subtitle">CRITICAL ENGINE READY // WORKSPACE UNLOCKED</div>
+                </div>
+                <div class="status-sidebar">
+                    <div class="status-indicator">
+                        <h3>CONSOLE STATE</h3>
+                        <p id="system-status-text">ONLINE</p>
+                    </div>
+                    <div style="margin-top: 12px; font-size: 0.78rem; color: var(--text-muted);">
+                        <div>Live Nodes: <span style="color: var(--success-green);">445 Function</span></div>
+                        <div>Stealth Index: <span id="lbl-stealth-val" style="color: var(--primary-neon);">5</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-crosshairs"></i> Target Parameters</div>
+            <div class="panel">
+                <div class="tab-container">
+                    <button class="tab-btn active" id="tab-nomor" onclick="switchTargetLayout('nomor')"><i class="fa-solid fa-user"></i> SINGLE NUMBER</button>
+                    <button class="tab-btn" id="tab-group" onclick="switchTargetLayout('group')"><i class="fa-solid fa-users"></i> GROUP BUG</button>
+                </div>
+
+                <div id="single-target-container" class="input-wrapper">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" id="target-input" class="main-input" placeholder="Enter phone line (+62xxx / +1xxx)">
+                </div>
+
+                <div id="group-target-container" style="display: none;">
+                    <div class="group-selector">
+                        <div class="group-chip selected" onclick="selectGroupChip(this, 'Sample Cluster Group')">Band Group</div>
+                        <div class="group-chip" onclick="selectGroupChip(this, 'Alpha Force Unit')">Forclose</div>
+                        <div class="group-chip" onclick="selectGroupChip(this, 'Omega Backup Protocol')">Blank
+                        
+                        
+                      
+                      </div>
+                        <div class="group-chip" onclick="selectGroupChip(this, 'Delta Cyber Division')">Delta Section</div>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link"></i>
+                        <input type="text" id="group-link-input" class="main-input" placeholder="Paste WhatsApp Group Link here (chat.whatsapp.com/xxx)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-box-open"></i> Core Telemetry Payload</div>
+            <div class="panel">
+                <div class="payload-swipe-container" id="payload-swipe-wrapper">
+                    <div class="payload-swipe-track" id="payload-swipe-track">
+                        <div class="payload-swipe-btn active" onclick="selectPayloadCard(this, 'Force Close Invisible')">
+                            <div class="swipe-btn-icon"><i class="fa-solid fa-bug"></i></div>
+                            <div class="swipe-btn-label">Force Close</div>
+                            <div class="swipe-btn-desc">Close app</div>
+                            <div class="swipe-btn-severity high"><i class="fa-solid fa-triangle-exclamation"></i> High</div>
+                        </div>
+                        <div class="payload-swipe-btn" onclick="selectPayloadCard(this, 'Screen Freeze')">
+                            <div class="swipe-btn-icon"><i class="fa-solid fa-snowflake"></i></div>
+                            <div class="swipe-btn-label">Screen Freeze</div>
+                            <div class="swipe-btn-desc">Lock display</div>
+                            <div class="swipe-btn-severity medium"><i class="fa-solid fa-circle-exclamation"></i> Medium</div>
+                        </div>
+                        <div class="payload-swipe-btn" onclick="selectPayloadCard(this, 'Xdelay')">
+                            <div class="swipe-btn-icon"><i class="fa-solid fa-hourglass-end"></i></div>
+                            <div class="swipe-btn-label">Xdelay</div>
+                            <div class="swipe-btn-desc">Lag system</div>
+                            <div class="swipe-btn-severity critical"><i class="fa-solid fa-fire"></i> Critical</div>
+                        </div>
+                        <div class="payload-swipe-btn" onclick="selectPayloadCard(this, 'Silent Test Flood')">
+                            <div class="swipe-btn-icon"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="swipe-btn-label">ForceXblank</div>
+                            <div class="swipe-btn-desc">Blank exit</div>
+                            <div class="swipe-btn-severity low"><i class="fa-solid fa-circle-info"></i> Low</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swipe-indicator" id="swipe-indicator"></div>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-route"></i> Virtual Gateway Senders</div>
+            <div class="panel">
+                <div class="router-layout">
+                    <div class="router-mode">
+                        <div class="mode-btn active" id="mode-private" onclick="switchRouterMode('Private')">PRIVATE</div>
+                        <div class="mode-btn" id="mode-global" onclick="switchRouterMode('Global')">GLOBAL</div>
+                    </div>
+                    <div class="sender-management">
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="new-sender-name" placeholder="Filter or create new gateway node..." onkeyup="senderFilterEngine()" style="padding:8px 12px; background:rgba(0,0,0,0.2); border:1px solid var(--panel-border); color:white; border-radius:6px; font-size: 0.8rem; flex:1; outline:none;">
+                            <button class="btn-add" onclick="createNewSenderGateway()">+ Create</button>
+                        </div>
+                        <div class="sender-list" id="sender-list-container">
+                        </div>
+                    </div>
+                    <div class="router-stats">
+                        <div class="stat-line"><span>Active Tunnels:</span> <span id="stat-gateways" style="color: var(--primary-neon);">3 Nodes</span></div>
+                        <div class="stat-line"><span>Response Time:</span> <span style="color: var(--success-green);">146ms</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-gears"></i> Tuning Options Panel</div>
+            <div class="panel advanced-grid">
+                <div class="opt-box">
+                    <label>Execution Schedule</label>
+                    <input type="datetime-local" id="execution-time">
+                </div>
+                <div class="opt-box">
+                    <label>Bug Protocol Loop</label>
+                    <select id="failure-action">
+                        <option value="Cycle Limit (2x)">Cycle Limit (2x Retry)</option>
+                        <option value="Cycle Limit (5x)">Cycle Limit (5x Retry)</option>
+                        <option value="unlimited (maybe error)">unlimited (maybe  Error)</option>
+                    </select>
+                </div>
+                <div class="opt-box">
+                    <label>Stealth Guard Speed</label>
+                    <div class="slider-container">
+                        <span>Min</span>
+                        <input type="range" min="1" max="10" value="5" id="stealth-slider" oninput="updateStealthLabel(this.value)">
+                        <span>Max</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-trigger" id="btn-fire" onclick="launchTelemetryPipeline()">INITIALIZE ROUTED PIPELINE ACTION</button>
+            
+            <div id="success-notification" style="display: none; text-align: center; font-weight: 800; color: var(--success-green); margin-top: -15px; margin-bottom: 25px; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 255, 170, 0.6); font-size: 0.9rem; animation: fadeIn 0.3s ease;">
+                <i class="fa-solid fa-circle-check"></i> PIPELINE DISPATCHED SUCCESSFUL
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-receipt"></i> Active Session Logs Archive</div>
+            <div class="panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Target Route</th>
+                                <th>Payload Code</th>
+                                <th>Router Tunnel</th>
+                                <th>Status State</th>
+                                <th>Inspection Snapshot</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-configs" class="app-view">
+            <div class="section-title"><i class="fa-solid fa-sliders"></i> Configuration Adjustments</div>
+            
+            <div class="panel">
+                <h3 style="margin-bottom: 8px;"><i class="fa-solid fa-shield-halved" style="color:var(--primary-neon);"></i> Encryption Profile Rules</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 15px;">Set up deep handshake rules for outbound network packets.</p>
+                <select id="encryption-selector" onchange="triggerConfigTerminalLog()" style="padding:12px; background:rgba(0,0,0,0.25); color:white; border:1px solid var(--panel-border); border-radius:8px; width:100%; outline:none; font-weight:600; cursor:pointer;">
+                    <option value="AES-256-GCM">AES-256-GCM Cryptographic Protocol (Highly Secure)</option>
+                    <option value="CHACHA20">ChaCha20-Poly1305 Performance Tunnel (Ultra Fast)</option>
+                    <option value="PLAINTEXT">No Encryption Header (Plaintext Stream Raw)</option>
+                </select>
+                
+                <div id="config-terminal" style="margin-top: 15px; background: rgba(5,2,12,0.9); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); font-family: monospace; font-size: 0.78rem; color: var(--success-green); line-height: 1.5; min-height: 75px;">
+                    <div>[PROXY_DEPLOY]: Network tunnel modified. Re-routing sockets via <span style="color:white; font-weight:bold;">Cloudflare CDN Array</span>... Success.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-network-wired" style="color:var(--primary-neon);"></i> Proxy Node Router Fleet</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 15px;">Route your main deployment telemetry packages through secured proxy layers.</p>
+                <div class="group-selector">
+                    <div class="group-chip selected" onclick="selectProxyNode(this, 'Cloudflare CDN')"><i class="fa-solid fa-cloud"></i> Cloudflare</div>
+                    <div class="group-chip" onclick="selectProxyNode(this, 'Shadowsocks')"><i class="fa-solid fa-user-secret"></i> Shadowsocks</div>
+                    <div class="group-chip" onclick="selectProxyNode(this, 'Tor Onion')"><i class="fa-solid fa-tor-navigational"></i> Tor Onion</div>
+                    <div class="group-chip" onclick="selectProxyNode(this, 'Residential')"><i class="fa-solid fa-house-laptop"></i> Residential</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-bottom: 4px;"><i class="fa-solid fa-bolt" style="color:var(--primary-neon);"></i> Overclock Core Transmit Buffer</h3>
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+                    <span>Adjust pipeline bandwidth frequency limit</span>
+                    <span id="buffer-percentage-val" style="color:var(--primary-neon); font-weight:bold;">60% Speed</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" min="10" max="100" value="60" id="buffer-performance-slider" oninput="updateBufferSliderLabel(this.value)" style="width:100%; accent-color:var(--primary-neon);">
+                </div>
+            </div>
+        </div>
+
+        <div id="view-payloads" class="app-view">
+            <div class="section-title"><i class="fa-solid fa-virus"></i> Bytecode Laboratory Vault</div>
+            
+            <div class="panel">
+                <h3 style="margin-bottom: 8px;"><i class="fa-solid fa-terminal" style="color:var(--primary-neon);"></i> Core Manifest Terminal</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 15px;">Review status logs of compiled application hooks currently operational inside modules.</p>
+                <div style="background:rgba(5,2,12,0.9); padding:14px; border-radius:8px; font-family:monospace; font-size:0.78rem; color:var(--success-green); border: 1px solid var(--panel-border); line-height: 1.5;">
+                    <div>[CORE_MANIFEST]: 4 pipeline definitions verified. Execution modules matching target architecture.</div>
+                    <div style="color: var(--text-muted);">[SYSTEM]: Bytecode structure integrity: 100% stable.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-microchip" style="color:var(--primary-neon);"></i> Live Payload Bytecode Compiler</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 15px;">Compile and optimize bytecode clusters before initiating network transport injections.</p>
+                
+                <div style="margin-bottom: 15px;">
+                    <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:6px; font-weight:700;">Optimization Level</label>
+                    <select id="bytecode-optimization" onchange="runBytecodeCompilerSim()" style="padding:10px 12px; background:rgba(0,0,0,0.25); color:white; border:1px solid var(--panel-border); border-radius:8px; width:100%; outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                        <option value="Standard Architecture">Standard Architecture (Balanced Output)</option>
+                        <option value="Obfuscated Polymorphic Code">Obfuscated Polymorphic Code (Anti-Detection)</option>
+                        <option value="Deep Crypt Core Memory Swap">Deep Crypt Core Memory Swap (Maximum Lockdown)</option>
+                    </select>
+                </div>
+
+                <div style="background: #05020a; border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.78rem; min-height: 110px; color: var(--primary-neon); line-height: 1.6;">
+                    <div style="color: var(--text-muted); border-bottom: 1px solid var(--panel-border); padding-bottom: 4px; margin-bottom: 6px;"><i class="fa-solid fa-code"></i> Generated Binary Stream Output:</div>
+                    <div id="bytecode-stream-terminal" style="word-break: break-all; color: var(--success-green);">01001000 01101111 01101100 01101100 01101111 01110111 01000101 01111000 01100101 01100011 01110101 01110100 01101001 01101111 01101110 01011000 01011010 01000001 01001001</div>
+                </div>
+
+                <button class="btn-add" id="btn-compile-inject" onclick="injectCompiledBytecode()" style="width: 100%; padding: 14px; margin-top: 15px; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.5px; border-radius: 10px;">
+                    <i class="fa-solid fa-syringe"></i> INJECT COMPILED MODULE TO MEMORY
+                </button>
+
+                <div class="progress-bar-container" id="payload-injector-progress">
+                    <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-bottom:4px; font-family:monospace;">
+                        <span id="injector-status-lbl">Injecting bytecode vectors...</span>
+                        <span id="injector-percent-lbl">0%</span>
+                    </div>
+                    <div class="progress-bar-fill" id="payload-injector-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-reporting" class="app-view">
+            <div class="section-title"><i class="fa-solid fa-chart-line"></i> Consolidated Stream Reporting</div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 25px;">
+                <div class="panel" style="text-align: center; padding: 18px;">
+                    <div style="font-size: 1.8rem; color: var(--success-green); font-weight: 800; margin-bottom: 4px;">445</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Active Function</div>
+                </div>
+                <div class="panel" style="text-align: center; padding: 18px;">
+                    <div style="font-size: 1.8rem; color: var(--primary-neon); font-weight: 800; margin-bottom: 4px;" id="packet-loss-stat">0.2%</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Packet Loss Rate</div>
+                </div>
+                <div class="panel" style="text-align: center; padding: 18px;">
+                    <div style="font-size: 1.8rem; color: var(--alert-red); font-weight: 800; margin-bottom: 4px;" id="latency-stat">146ms</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Avg Latency</div>
+                </div>
+                <div class="panel" style="text-align: center; padding: 18px;">
+                    <div style="font-size: 1.8rem; color: #00aaff; font-weight: 800; margin-bottom: 4px;" id="throughput-stat">4.2GB</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Total Throughput</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="section-title" style="margin-bottom: 16px;"><i class="fa-solid fa-chart-pie"></i> Data Stream Performance Distribution</div>
+                <svg viewBox="0 0 400 300" style="max-width: 100%; height: 250px; margin: 0 auto; display: block;">
+                    <circle cx="150" cy="150" r="100" fill="none" stroke="var(--success-green)" stroke-width="70" stroke-dasharray="188.4 314" stroke-dashoffset="0" opacity="0.8"/>
+                    <circle cx="150" cy="150" r="100" fill="none" stroke="#ffaa00" stroke-width="70" stroke-dasharray="94.2 314" stroke-dashoffset="-188.4" opacity="0.8"/>
+                    <circle cx="150" cy="150" r="100" fill="none" stroke="var(--alert-red)" stroke-width="70" stroke-dasharray="31.4 314" stroke-dashoffset="-282.6" opacity="0.8"/>
+                    
+                    <rect x="270" y="80" width="12" height="12" fill="var(--success-green)"/>
+                    <text x="290" y="90" font-size="12" fill="var(--text-main)" font-family="monospace">Success: 60%</text>
+                    
+                    <rect x="270" y="110" width="12" height="12" fill="#ffaa00"/>
+                    <text x="290" y="120" font-size="12" fill="var(--text-main)" font-family="monospace">Retry: 30%</text>
+                    
+                    <rect x="270" y="140" width="12" height="12" fill="var(--alert-red)"/>
+                    <text x="290" y="150" font-size="12" fill="var(--text-main)" font-family="monospace">Failed: 10%</text>
+                </svg>
+            </div>
+
+            <div class="panel">
+                <div class="section-title" style="margin-bottom: 16px;"><i class="fa-solid fa-wave-square"></i> Real-time Bandwidth Utilization (Last 24h)</div>
+                <svg viewBox="0 0 600 220" style="max-width: 100%; height: 220px; margin: 0 auto; display: block;">
+                    <g stroke="var(--panel-border)" stroke-width="0.5" opacity="0.3">
+                        <line x1="50" y1="20" x2="50" y2="180"/>
+                        <line x1="50" y1="180" x2="580" y2="180"/>
+                    </g>
+                    
+                    <polyline points="50,150 100,120 150,100 200,110 250,80 300,95 350,70 400,85 450,100 500,65 550,75" 
+                              stroke="var(--primary-neon)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    
+                    <defs>
+                        <linearGradient id="bandwidthGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:var(--primary-neon);stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:var(--primary-neon);stop-opacity:0.05" />
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,150 100,120 150,100 200,110 250,80 300,95 350,70 400,85 450,100 500,65 550,75 550,180 50,180" 
+                             fill="url(#bandwidthGradient)"/>
+                    
+                    <text x="50" y="205" font-size="11" fill="var(--text-muted)" font-family="monospace">00:00</text>
+                    <text x="300" y="205" font-size="11" fill="var(--text-muted)" font-family="monospace">12:00</text>
+                    <text x="550" y="205" font-size="11" fill="var(--text-muted)" font-family="monospace">23:59</text>
+                    
+                    <text x="10" y="100" font-size="11" fill="var(--text-muted)" font-family="monospace" text-anchor="end">Peak</text>
+                    <text x="10" y="185" font-size="11" fill="var(--text-muted)" font-family="monospace" text-anchor="end">Min</text>
+                </svg>
+            </div>
+
+            <div class="panel">
+                <div class="section-title" style="margin-bottom: 14px;"><i class="fa-solid fa-list"></i> Recent Operations Activity</div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="border-left: 3px solid var(--success-green); padding-left: 12px; padding-top: 8px; padding-bottom: 8px;">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: white;">✓ Batch Transmission Completed</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">445 proxies delivered 2.1GB data stream • 2026-06-03 14:32:10</div>
+                    </div>
+                    <div style="border-left: 3px solid var(--primary-neon); padding-left: 12px; padding-top: 8px; padding-bottom: 8px;">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: white;">⚡ Tunnel Optimization Triggered</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Adaptive routing enabled for latency reduction • 2026-06-03 13:45:22</div>
+                    </div>
+                    <div style="border-left: 3px solid #ffaa00; padding-left: 12px; padding-top: 8px; padding-bottom: 8px;">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: white;">⚠ Retry Protocol Activated</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">3 failed nodes recovered via fallback routes • 2026-06-03 12:18:45</div>
+                    </div>
+                    <div style="border-left: 3px solid var(--alert-red); padding-left: 12px; padding-top: 8px; padding-bottom: 8px;">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: white;">⚠ Connection Timeout Detected</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">1 node dropped from pool (recovery pending) • 2026-06-03 11:02:33</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="section-title" style="margin-bottom: 14px;"><i class="fa-solid fa-radar"></i> Real-time System Metrics</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.85rem;">
+                    <div>
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">CPU Load: <span id="cpu-value" style="color: var(--primary-neon); font-family: monospace;">72%</span></div>
+                        <div style="width: 100%; background: rgba(0,0,0,0.3); border-radius: 4px; height: 6px; overflow: hidden;">
+                            <div id="cpu-bar" style="height: 100%; background: linear-gradient(90deg, var(--success-green), var(--primary-neon)); width: 72%; border-radius: 4px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">Memory: <span id="mem-value" style="color: var(--primary-neon); font-family: monospace;">48%</span></div>
+                        <div style="width: 100%; background: rgba(0,0,0,0.3); border-radius: 4px; height: 6px; overflow: hidden;">
+                            <div id="mem-bar" style="height: 100%; background: linear-gradient(90deg, var(--success-green), var(--primary-neon)); width: 48%; border-radius: 4px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">Disk I/O: <span id="disk-value" style="color: var(--primary-neon); font-family: monospace;">34%</span></div>
+                        <div style="width: 100%; background: rgba(0,0,0,0.3); border-radius: 4px; height: 6px; overflow: hidden;">
+                            <div id="disk-bar" style="height: 100%; background: linear-gradient(90deg, var(--success-green), var(--primary-neon)); width: 34%; border-radius: 4px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-muted); margin-bottom: 6px; font-weight: 700;">Network: <span id="net-value" style="color: var(--primary-neon); font-family: monospace;">98%</span></div>
+                        <div style="width: 100%; background: rgba(0,0,0,0.3); border-radius: 4px; height: 6px; overflow: hidden;">
+                            <div id="net-bar" style="height: 100%; background: linear-gradient(90deg, var(--success-green), var(--primary-neon)); width: 98%; border-radius: 4px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-admin" class="app-view">
+            <div class="section-title"><i class="fa-solid fa-user-gear"></i> Administrative Privilege Matrices</div>
+            <div class="panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operator</th>
+                                <th>Tier Privileges</th>
+                                <th>Session Status</th>
+                                <th>Active Device Network</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;"><span class="online-dot"></span>OKTXZZ</td>
+                                <td><span class="badge badge-ceo">Superuser Root</span></td>
+                                <td style="color: var(--success-green); font-weight: 600;">Persistent (Owner)</td>
+                                <td style="color: var(--text-muted); font-size: 0.8rem;"><i class="fa-solid fa-mobile-screen-button"></i> Redmi 14C (HyperOS)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;"><span class="online-dot"></span>Alvizz_Dev</td>
+                                <td><span class="badge badge-dev">Core Developer</span></td>
+                                <td style="color: var(--success-green); font-weight: 600;">Active (Online)</td>
+                                <td style="color: var(--text-muted); font-size: 0.8rem;"><i class="fa-solid fa-laptop-code"></i> ArchLinux Terminal (VSCode)</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;"><span class="online-dot"></span>Heaven_X</td>
+                                <td><span class="badge badge-rank">Sub-Administrator</span></td>
+                                <td style="color: var(--success-green); font-weight: 600;">Active (Online)</td>
+                                <td style="color: var(--text-muted); font-size: 0.8rem;"><i class="fa-solid fa-mobile-screen-button"></i> Xiaomi 15 Ultra</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;"><span class="online-dot"></span>Linzz_Kece</td>
+                                <td><span class="badge badge-mod">System Moderator</span></td>
+                                <td style="color: var(--success-green); font-weight: 600;">Active (Online)</td>
+                                <td style="color: var(--text-muted); font-size: 0.8rem;"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Client Node</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="report-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeReportModal()">&times;</span>
+            <h3 id="modal-title" style="color: var(--primary-neon); margin-bottom: 14px; display:flex; align-items:center; gap:8px;"></h3>
+            <div id="modal-body" style="font-size:0.82rem; line-height:1.5; color:var(--text-main); font-family:monospace; background:rgba(0,0,0,0.25); padding:14px; border-radius:8px; border:1px solid var(--panel-border);"></div>
+        </div>
+    </div>
+
+    <script>
+        /* --- Application Variables Memories --- */
+        let activeTargetViewMode = 'nomor';
+        let savedTargetValueString = '';
+        let selectedPayloadClass = 'Force Close Invisible';
+        let activeRouterChannel = 'Private';
+        let activeProxyLayerNode = 'Cloudflare CDN';
+
+        let globalAudioEngine = new Audio("https://www.image2url.com/r2/default/audio/1780462731948-ff24e038-e376-4d6a-a1ef-46865d06b28d.mp3");
+        globalAudioEngine.loop = true;
+
+        let networkSenderDatabase = [
+            { uid: 'SND-101', alias: 'Sender ID1 Private Gateway', active: true },
+            { uid: 'SND-102', alias: 'Sender ID2 Anonymous Backup', active: false },
+            { uid: 'SND-GBL', alias: 'Global Router Alpha Base', active: true }
+        ];
+
+        let operationalLogsArray = [
+            { timestamp: '2026-06-02 18:23:11', destination: '+62812345678x', payloadName: 'Force Close Invisible', routeNode: 'Sender ID1 Private Gateway', state: 'Success', uniqueId: 9982 },
+            { timestamp: '2026-06-02 15:10:42', destination: 'Alpha Force Unit (Cluster)', payloadName: 'Screen Freeze', routeNode: 'Global Router Alpha Base', state: 'Failed', uniqueId: 9981 }
+        ];
+
+        /* --- 1. SPA View Router Controller --- */
+        function appNavigationRouter(targetViewId, navigationTabElement) {
+            // Efek getaran haptic singkat saat menu ditekan (khusus browser HP pendukung)
+            if (navigator.vibrate) {
+                navigator.vibrate(15); 
+            }
+
+            document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active-view'));
+            document.getElementById(targetViewId).classList.add('active-view');
+            
+            document.querySelectorAll('.nav-item').forEach(tab => tab.classList.remove('active'));
+            navigationTabElement.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* --- 2. Color Theme Engine --- */
+        function themeToggleEngine() {
+            document.body.classList.toggle('light-theme');
+        }
+
+        /* --- 3. Audio Controller --- */
+        function audioTelemetryEngine() {
+            const toggleButton = document.getElementById('audio-toggle');
+            
+            if (globalAudioEngine.paused) {
+                globalAudioEngine.play()
+                .then(() => {
+                    toggleButton.classList.add('active-toggle');
+                })
+                .catch(error => {
+                    alert("Gagal memutar audio: Pastikan perangkat mengizinkan pemutaran.");
+                    console.error(error);
+                });
+            } else {
+                globalAudioEngine.pause();
+                toggleButton.classList.remove('active-toggle');
+            }
+        }
+
+        /* --- 4. Form Selection Controllers --- */
+        function switchTargetLayout(viewMode) {
+            activeTargetViewMode = viewMode;
+            const tabSingle = document.getElementById('tab-nomor');
+            const tabCluster = document.getElementById('tab-group');
+            const formSingle = document.getElementById('single-target-container');
+            const formCluster = document.getElementById('group-target-container');
+
+            if (viewMode === 'nomor') {
+                tabSingle.classList.add('active');
+                tabCluster.classList.remove('active');
+                formSingle.style.display = 'block';
+                formCluster.style.display = 'none';
+            } else {
+                tabCluster.classList.add('active');
+                tabSingle.classList.remove('active');
+                formSingle.style.display = 'none';
+                formCluster.style.display = 'block';
+                savedTargetValueString = document.querySelector('.group-chip.selected').innerText;
+            }
+        }
+
+        function selectGroupChip(chipElement, clusterName) {
+            document.querySelectorAll('.group-chip').forEach(chip => chip.classList.remove('selected'));
+            chipElement.classList.add('selected');
+            savedTargetValueString = clusterName;
+        }
+
+        function selectPayloadCard(cardElement, systemName) {
+            document.querySelectorAll('.payload-swipe-btn').forEach(btn => btn.classList.remove('active'));
+            cardElement.classList.add('active');
+            selectedPayloadClass = systemName;
+            
+            // Auto-scroll selected button into view
+            cardElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        function switchRouterMode(routerType) {
+            activeRouterChannel = routerType;
+            document.getElementById('mode-private').classList.toggle('active', routerType === 'Private');
+            document.getElementById('mode-global').classList.toggle('active', routerType === 'Global');
+        }
+
+        function updateStealthLabel(sliderValue) {
+            document.getElementById('lbl-stealth-val').innerText = sliderValue;
+        }
+
+        /* --- INTERACTIVE CONFIG MATRIX ENGINES --- */
+        let activeTypewriterTimeoutId = null;
+
+        function typeWriterEffect(targetElement, fullHtmlString, customCallback = null) {
+            if (activeTypewriterTimeoutId !== null) {
+                clearTimeout(activeTypewriterTimeoutId);
+                activeTypewriterTimeoutId = null;
+            }
+
+            targetElement.innerHTML = '';
+            let currentStrIndex = 0;
+            let tempBuildBuffer = '';
+            
+            function processNextCharacter() {
+                if (currentStrIndex < fullHtmlString.length) {
+                    if (fullHtmlString.charAt(currentStrIndex) === '<') {
+                        let tagCloseIndex = fullHtmlString.indexOf('>', currentStrIndex);
+                        if (tagCloseIndex !== -1) {
+                            tempBuildBuffer += fullHtmlString.substring(currentStrIndex, tagCloseIndex + 1);
+                            currentStrIndex = tagCloseIndex + 1;
+                        }
+                    } else {
+                        tempBuildBuffer += fullHtmlString.charAt(currentStrIndex);
+                        currentStrIndex++;
+                    }
+                    targetElement.innerHTML = tempBuildBuffer;
+                    activeTypewriterTimeoutId = setTimeout(processNextCharacter, 8);
+                } else {
+                    activeTypewriterTimeoutId = null;
+                    if (customCallback) customCallback();
+                }
+            }
+            processNextCharacter();
+        }
+
+        function selectProxyNode(chipElement, proxyName) {
+            chipElement.parentElement.querySelectorAll('.group-chip').forEach(chip => chip.classList.remove('selected'));
+            chipElement.classList.add('selected');
+            activeProxyLayerNode = proxyName;
+            
+            const terminal = document.getElementById('config-terminal');
+            const targetOutputString = `<div><span style="color:var(--primary-neon)">[PROXY_DEPLOY]:</span> Network tunnel modified. Re-routing sockets via <span style="color:white; font-weight:bold;">${proxyName} Array</span>... Success.</div>`;
+            
+            typeWriterEffect(terminal, targetOutputString);
+        }
+
+        function updateBufferSliderLabel(sliderValue) {
+            document.getElementById('buffer-percentage-val').innerText = `${sliderValue}% Speed`;
+            
+            const terminal = document.getElementById('config-terminal');
+            let systemStatus = 'OPTIMAL';
+            let textColor = 'var(--success-green)';
+            
+            if (sliderValue > 80) {
+                systemStatus = 'OVERCLOCK_DANGER';
+                textColor = 'var(--alert-red)';
+            } else if (sliderValue > 60) {
+                systemStatus = 'HIGH_PERFORMANCE';
+                textColor = 'var(--primary-neon)';
+            }
+            
+            const finalLogOutput = `
+                <div>[OVERCLOCK]: Adjusting system hardware frequency clock...</div>
+                <div><span style="color:${textColor}">[CORE_CLOCK]:</span> Transmit buffer frequency stable at <span style="color:white; font-weight:bold;">${sliderValue}% Code Stream Speed</span></div>
+                <div>[STATUS]: Load profile State -> <span style="color:${textColor}; font-weight:bold;">${systemStatus}</span></div>
+            `;
+            
+            typeWriterEffect(terminal, finalLogOutput);
+        }
+
+        function triggerConfigTerminalLog() {
+            const chosenAlgorithm = document.getElementById('encryption-selector').value;
+            const terminal = document.getElementById('config-terminal');
+            
+            typeWriterEffect(terminal, `<div>[STATUS]: Re-compiling handshake headers...</div>`, () => {
+                setTimeout(() => {
+                    const finalLogOutput = `
+                        <div>[COMPILE]: Initializing crypto runtime framework...</div>
+                        <div><span style="color:var(--primary-neon)">[KEY_GEN]:</span> Secure handshake allocated standard encryption -> <span style="color:white; font-weight:bold;">${chosenAlgorithm}</span></div>
+                        <div>[SYSTEM]: Sockets bounded clean. Framework stable.</div>
+                    `;
+                    typeWriterEffect(terminal, finalLogOutput);
+                }, 300);
+            });
+        }
+
+        /* --- INTERACTIVE PAYLOAD LABORATORY ENGINES --- */
+        function runBytecodeCompilerSim() {
+            const level = document.getElementById('bytecode-optimization').value;
+            const textTerminal = document.getElementById('bytecode-stream-terminal');
+            textTerminal.innerText = "Compiling bytecode segments...";
+            
+            let characters = '01';
+            if (level.includes('Obfuscated')) characters = '0110X7A9 F3B0';
+            if (level.includes('Deep Crypt')) characters = '01 01 FA DE 14 CA 8B';
+
+            setTimeout(() => {
+                let randomStream = '';
+                for (let i = 0; i < 150; i++) {
+                    randomStream += characters.charAt(Math.floor(Math.random() * characters.length));
+                    if (i % 8 === 0 && i > 0) randomStream += ' ';
+                }
+                textTerminal.innerText = randomStream;
+            }, 500);
+        }
+
+        function injectCompiledBytecode() {
+            const injectBtn = document.getElementById('btn-compile-inject');
+            const containerBar = document.getElementById('payload-injector-progress');
+            const fillBar = document.getElementById('payload-injector-fill');
+            const statusLbl = document.getElementById('injector-status-lbl');
+            const percentLbl = document.getElementById('injector-percent-lbl');
+
+            injectBtn.disabled = true;
+            containerBar.style.display = "block";
+            fillBar.style.width = "0%";
+            percentLbl.innerText = "0%";
+            statusLbl.innerText = "Allocating virtual memory block...";
+            statusLbl.style.color = "var(--text-main)";
+
+            let currentProgress = 0;
+            const progressTimer = setInterval(() => {
+                currentProgress += Math.floor(Math.random() * 8) + 4;
+                if (currentProgress >= 100) {
+                    currentProgress = 100;
+                    clearInterval(progressTimer);
+                    statusLbl.innerText = "Injection Successful! Cache synced.";
+                    statusLbl.style.color = "var(--success-green)";
+                    injectBtn.disabled = false;
+                } else {
+                    if (currentProgress > 40) statusLbl.innerText = "Writing polymorphic headers...";
+                    if (currentProgress > 75) statusLbl.innerText = "Hooking local kernel pipelines...";
+                }
+                fillBar.style.width = currentProgress + "%";
+                percentLbl.innerText = currentProgress + "%";
+            }, 100);
+        }
+
+        /* --- 5. Virtual Gateway Core Management Engines --- */
+        function renderRouterGateways() {
+            const listWrapper = document.getElementById('sender-list-container');
+            listWrapper.innerHTML = '';
+            
+            networkSenderDatabase.forEach((gateway, listIndex) => {
+                const itemRow = document.createElement('div');
+                itemRow.className = 'sender-item';
+                itemRow.innerHTML = `
+                    <span style="font-weight: 600; cursor: pointer;" onclick="toggleGatewayStatus(${listIndex})" title="Click to flip active status">${gateway.alias}</span>
+                    <div class="sender-item-actions">
+                        <span class="sender-status ${gateway.active ? 'status-active' : 'status-inactive'}">${gateway.active ? 'Active' : 'Inactive'}</span>
+                        <i class="fa-solid fa-pen-to-square" onclick="modifyGatewayAlias(${listIndex})" title="Rename Profile"></i>
+                        <i class="fa-solid fa-trash" onclick="purgeGatewayRecord(${listIndex})" title="Delete Gateway" style="color: var(--alert-red);"></i>
+                    </div>
+                `;
+                listWrapper.appendChild(itemRow);
+            });
+            document.getElementById('stat-gateways').innerText = `${networkSenderDatabase.filter(g => g.active).length} Nodes Active`;
+        }
+
+        function createNewSenderGateway() {
+            const entryField = document.getElementById('new-sender-name');
+            if (entryField.value.trim() === '') return alert('Error: Gateway name label string can not be empty!');
+            
+            networkSenderDatabase.push({
+                uid: 'SND-' + Date.now(),
+                alias: entryField.value.trim(),
+                active: true
+            });
+            entryField.value = '';
+            renderRouterGateways();
+        }
+
+        function toggleGatewayStatus(targetIndex) {
+            networkSenderDatabase[targetIndex].active = !networkSenderDatabase[targetIndex].active;
+            renderRouterGateways();
+        }
+
+        function modifyGatewayAlias(targetIndex) {
+            let promptString = prompt("Enter modified router node alias tag name:", networkSenderDatabase[targetIndex].alias);
+            if (promptString && promptString.trim() !== "") {
+                networkSenderDatabase[targetIndex].alias = promptString.trim();
+                renderRouterGateways();
+            }
+        }
+
+        function purgeGatewayRecord(targetIndex) {
+            if (confirm(`Purge profile entity [${networkSenderDatabase[targetIndex].alias}] from memory configurations?`)) {
+                networkSenderDatabase.splice(targetIndex, 1);
+                renderRouterGateways();
+            }
+        }
+
+        function senderFilterEngine() {
+            const searchString = document.getElementById('new-sender-name').value.toLowerCase();
+            const elementsList = document.querySelectorAll('.sender-item');
+            elementsList.forEach(item => {
+                const textLabel = item.querySelector('span').innerText.toLowerCase();
+                item.style.display = textLabel.includes(searchString) ? 'flex' : 'none';
+            });
+        }
+
+        /* --- 6. Table Renderer & Execution Pipelines --- */
+        function renderAuditLogEntries() {
+            const tableContainer = document.getElementById('log-table-body');
+            tableContainer.innerHTML = '';
+            
+            operationalLogsArray.forEach(logInstance => {
+                const trRow = document.createElement('tr');
+                trRow.innerHTML = `
+                    <td>${logInstance.timestamp}</td>
+                    <td style="font-weight: 700;">${logInstance.destination}</td>
+                    <td><span style="color: var(--primary-neon); font-weight: 600;">${logInstance.payloadName}</span></td>
+                    <td>${logInstance.routeNode}</td>
+                    <td><span class="sender-status ${logInstance.state === 'Success' ? 'status-active' : 'status-inactive'}">${logInstance.state}</span></td>
+                    <td><span class="btn-log-action" onclick="openReportSnapshotModal(${logInstance.uniqueId})"><i class="fa-solid fa-file-waveform"></i> View Snapshot</span></td>
+                `;
+                tableContainer.appendChild(trRow);
+            });
+        }
+
+        function launchTelemetryPipeline() {
+            const runButton = document.getElementById('btn-fire');
+            const successNotice = document.getElementById('success-notification');
+            
+            if (activeTargetViewMode === 'nomor') {
+                const targetValue = document.getElementById('target-input').value.trim();
+                if (!targetValue) return alert('Input Required: Enter baseline target telephone endpoint line!');
+                savedTargetValueString = targetValue;
+            } else {
+                const linkValue = document.getElementById('group-link-input').value.trim();
+                if (linkValue) {
+                    savedTargetValueString = linkValue;
+                }
+            }
+
+            let onlineNodes = networkSenderDatabase.filter(g => g.active);
+            if (onlineNodes.length === 0) return alert('Pipeline Failure: Verify at least one gateway route node holds an active status block!');
+            let designatedGateway = onlineNodes[0].alias;
+
+            if (successNotice) successNotice.style.display = 'none';
+
+            runButton.disabled = true;
+            runButton.innerText = "OVERRIDING SOCKET CORES...";
+            document.getElementById('system-status-text').innerText = "TRANSMITTING";
+            document.getElementById('system-status-text').style.color = "var(--primary-neon)";
+
+            setTimeout(() => {
+                const dateClock = new Date();
+                const processedTimestamp = dateClock.toISOString().replace('T', ' ').substring(0, 19);
+                const assignedRecordId = Math.floor(1000 + Math.random() * 9000);
+
+                operationalLogsArray.unshift({
+                    timestamp: processedTimestamp,
+                    destination: savedTargetValueString,
+                    payloadName: selectedPayloadClass,
+                    routeNode: designatedGateway,
+                    state: 'Success',
+                    uniqueId: assignedRecordId
+                });
+
+                renderAuditLogEntries();
+
+                document.getElementById('system-status-text').innerText = "ONLINE";
+                document.getElementById('system-status-text').style.color = "var(--alert-red)";
+                
+                runButton.innerText = "SUCCESS // DISPATCHED";
+                runButton.style.background = "linear-gradient(90deg, #00ffaa, #00aa66)";
+                runButton.style.boxShadow = "0 6px 25px rgba(0, 255, 170, 0.5)";
+                
+                if (successNotice) {
+                    successNotice.style.display = 'block';
+                }
+
+                setTimeout(() => {
+                    runButton.disabled = false;
+                    runButton.innerText = "INITIALIZE ROUTED PIPELINE ACTION";
+                    runButton.style.background = "var(--btn-gradient)";
+                    runButton.style.boxShadow = "0 4px 20px rgba(255, 0, 85, 0.3)";
+                    if (successNotice) {
+                        successNotice.style.display = 'none';
+                    }
+                }, 3000);
+
+            }, 1300);
+        }
+
+        /* --- 7. Floating Modal Dialog View Handlers --- */
+        function openReportSnapshotModal(recordLogId) {
+            const dataMatch = operationalLogsArray.find(log => log.uniqueId === recordLogId);
+            if (!dataMatch) return;
+
+            const targetModal = document.getElementById('report-modal');
+            document.getElementById('modal-title').innerHTML = `<i class="fa-solid fa-file-shield"></i> Inspection Snapshot ID: #${recordLogId}`;
+            
+            document.getElementById('modal-body').innerHTML = `
+                ================================================<br>
+                DEEP HOLLOW SYSTEM DISPATCH TELEMETRY REPORT<br>
+                ================================================<br>
+                METRIC_TIMESTAMP : ${dataMatch.timestamp}<br>
+                DESTINATION_PASS : ${dataMatch.destination}<br>
+                PAYLOAD_PROFILE  : ${dataMatch.payloadName}<br>
+                ROUTER_TUNNEL_ID : ${dataMatch.routeNode}<br>
+                STREAM_CALLBACK  : SECURE_200_TRANSMISSION_STABLE<br>
+                ------------------------------------------------<br>
+                LOG BUFFER PIPELINE OUT:<br>
+                * Connected to targeted device handshake arrays.<br>
+                * Packet sequence payload delivery execution verified.<br>
+                * Process channels detached cleanly. No errors thrown.
+            `;
+            targetModal.style.display = 'flex';
+        }
+
+        function closeReportModal() {
+            document.getElementById('report-modal').style.display = 'none';
+        }
+
+        /* --- Boot Application Execution Initialization --- */
+        window.onload = function() {
+            const timeElement = document.getElementById('execution-time');
+            const fallbackClock = new Date();
+            fallbackClock.setMinutes(fallbackClock.getMinutes() - fallbackClock.getTimezoneOffset());
+            timeElement.value = fallbackClock.toISOString().slice(0, 16);
+
+            renderRouterGateways();
+            renderAuditLogEntries();
+        }
+    
+        // ===== REAL-TIME SYSTEM METRICS ANIMATION =====
+        function animateMetrics() {
+            const generateValue = (base, range) => {
+                return base + Math.sin(Date.now() / 1000 + Math.random() * Math.PI) * range;
+            };
+            
+            const cpu = Math.max(20, Math.min(100, generateValue(65, 15)));
+            document.getElementById('cpu-value').textContent = Math.round(cpu) + '%';
+            document.getElementById('cpu-bar').style.width = Math.round(cpu) + '%';
+            
+            const mem = Math.max(20, Math.min(100, generateValue(48, 12)));
+            document.getElementById('mem-value').textContent = Math.round(mem) + '%';
+            document.getElementById('mem-bar').style.width = Math.round(mem) + '%';
+            
+            const disk = Math.max(15, Math.min(100, generateValue(32, 10)));
+            document.getElementById('disk-value').textContent = Math.round(disk) + '%';
+            document.getElementById('disk-bar').style.width = Math.round(disk) + '%';
+            
+            const net = Math.max(90, Math.min(100, generateValue(96, 4)));
+            document.getElementById('net-value').textContent = Math.round(net) + '%';
+            document.getElementById('net-bar').style.width = Math.round(net) + '%';
+            
+            setTimeout(animateMetrics, 800);
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', animateMetrics);
+        } else {
+            animateMetrics();
+        }
+    </script>
+</body>
+</html>
